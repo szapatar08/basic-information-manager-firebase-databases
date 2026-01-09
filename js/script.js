@@ -1,6 +1,6 @@
 //Firebase
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import {getDatabase, ref, push, onValue} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+import {getDatabase, ref, push, onValue, remove} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyD-Xrr-MXg1UqVjm2nDI6uXMpNeAIqwZAg",
@@ -41,16 +41,20 @@ searchBtn.addEventListener("click", function() {
 function getData(userData, innerElement) {
     let users = "";
     onValue(userData, function(snapshot) {
-        const itemsData =  Object.values(snapshot.val());
+        const itemsData = Object.values(snapshot.val());
+        const idData = Object.keys(snapshot.val());
+        let i = 0;
         itemsData.forEach(user => {
             console.log(user);
                 users += `
                 <tr>
+                    <td>${idData[i]}</td>
                     <td>${user.name}</td>
                     <td>${user.lastname}</td>
                     <td><button class="delete" onclick="deleteBtn('${user.id}')">Delete</button></td>
                 </tr>
             `
+            i++
         });
         innerElement.innerHTML = users;
     })
