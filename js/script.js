@@ -29,7 +29,7 @@ getData(reference, tableBody)
 
 registerBtn.addEventListener("click",function() { 
     writeData(reference, inputName.value, inputLastname.value) 
-    getData(ref(db, `users  `), tableBody) 
+    getData(reference, tableBody) 
     inputName.value = "";
     inputLastname.value = "";
 })
@@ -41,11 +41,11 @@ searchBtn.addEventListener("click", function() {
 function getData(userData, innerElement) {
     let users = "";
     onValue(userData, function(snapshot) {
-        const itemsData = snapshot.val();
+        const itemsData =  Object.values(snapshot.val());
         itemsData.forEach(user => {
+            console.log(user);
                 users += `
                 <tr>
-                    <td>${user.id}</td>
                     <td>${user.name}</td>
                     <td>${user.lastname}</td>
                     <td><button class="delete" onclick="deleteBtn('${user.id}')">Delete</button></td>
