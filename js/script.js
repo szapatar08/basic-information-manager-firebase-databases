@@ -1,6 +1,6 @@
 //Firebase
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import {getDatabase, ref, push, onValue, remove} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+import {getDatabase, ref, push, onValue, remove, query, orderByValue} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyD-Xrr-MXg1UqVjm2nDI6uXMpNeAIqwZAg",
@@ -35,6 +35,9 @@ registerBtn.addEventListener("click",function() {
 })
 
 searchBtn.addEventListener("click", function() {
+    const inputSearch = document.querySelector("#search");
+    search(reference, tableBody, inputSearch.value)
+    inputSearch.value = "";
 })
 
 //Functions
@@ -43,19 +46,41 @@ function getData(userData, innerElement) {
     onValue(userData, function(snapshot) {
         const itemsData = Object.values(snapshot.val());
         const idData = Object.keys(snapshot.val());
-        let i = 0;
-        itemsData.forEach(user => {
-                users += `
+        for (let i = 0; i < itemsData.length; i++) {
+            users += `
                 <tr>
                     <td>${idData[i]}</td>
-                    <td>${user.name}</td>
-                    <td>${user.lastname}</td>
+                    <td>${itemsData[i].name}</td>
+                    <td>${itemsData[i].lastname}</td>
                     <td><button class="delete" id="${idData[i]}">Delete</button></td>
                 </tr>
             `
-            i++ 
-        });
+        }
         innerElement.innerHTML = users;
+    })
+}
+
+function search(userData, innerElement, searchValue) {
+    let users = "";
+    onValue(userData, function(snapshot) {
+        const itemsData = Object.values(snapshot.val());
+        const idData = Object.keys(snapshot.val());
+        for (let i = 0; i < itemsData.length; i++) {
+            if (searchValue === itemsData[i].name || searchValue === itemsData[i].lastname || searchValue === idData[i]){
+                users += `
+                    <tr>
+                        <td>${idData[i]}</td>
+                        <td>${itemsData[i].name}</td>
+                        <td>${itemsData[i].lastname}</td>
+                        <td><button class="delete" id="${idData[i]}">Delete</button></td>
+                    </tr>
+                `
+            }
+        }
+        innerElement.innerHTML = users;
+        if (searchValue === "" || users === "") {
+            getData(userData, innerElement, searchValue)
+        }
     })
 }
 
