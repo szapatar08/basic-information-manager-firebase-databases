@@ -47,13 +47,13 @@ function getData(userData, innerElement) {
         itemsData.forEach(user => {
                 users += `
                 <tr>
-                    <td>${idData[i].slice(4, 10)}</td>
+                    <td>${idData[i]}</td>
                     <td>${user.name}</td>
                     <td>${user.lastname}</td>
-                    <td><button class="delete" onclick="deleteBtn('${idData[i]}')">Delete</button></td>
+                    <td><button class="delete" id="${idData[i]}">Delete</button></td>
                 </tr>
             `
-            i++
+            i++ 
         });
         innerElement.innerHTML = users;
     })
@@ -64,8 +64,4 @@ function writeData(userData, userName, userLastname) {
         name: userName,
         lastname: userLastname
     })
-}
-
-function deleteBtn(id) {
-    console.log(id)
 }
