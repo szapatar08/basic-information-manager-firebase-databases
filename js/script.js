@@ -45,13 +45,12 @@ function getData(userData, innerElement) {
         const idData = Object.keys(snapshot.val());
         let i = 0;
         itemsData.forEach(user => {
-            console.log(user);
                 users += `
                 <tr>
-                    <td>${idData[i]}</td>
+                    <td>${idData[i].slice(4, 10)}</td>
                     <td>${user.name}</td>
                     <td>${user.lastname}</td>
-                    <td><button class="delete" onclick="deleteBtn('${user.id}')">Delete</button></td>
+                    <td><button class="delete" onclick="deleteBtn('${idData[i]}')">Delete</button></td>
                 </tr>
             `
             i++
@@ -65,4 +64,8 @@ function writeData(userData, userName, userLastname) {
         name: userName,
         lastname: userLastname
     })
+}
+
+function deleteBtn(id) {
+    console.log(id)
 }
