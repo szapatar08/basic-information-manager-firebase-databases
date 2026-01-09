@@ -14,7 +14,7 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const db = getDatabase();
+const db = getDatabase(app);
 const reference = ref(db, `users`)
 
 //Using DOM
@@ -23,15 +23,13 @@ const inputLastname = document.querySelector("#lastname");
 const registerBtn = document.querySelector("#register");
 const tableBody = document.querySelector("#table-body");
 const searchBtn = document.querySelector("#search-btn");
-let personas = []
 
 //Get data
 getData(reference, tableBody)
-console.log(personas.length)
 
 registerBtn.addEventListener("click",function() { 
     writeData(reference, inputName.value, inputLastname.value) 
-    getData(reference, tableBody) 
+    getData(ref(db, `users  `), tableBody) 
     inputName.value = "";
     inputLastname.value = "";
 })
@@ -43,16 +41,16 @@ searchBtn.addEventListener("click", function() {
 function getData(userData, innerElement) {
     let users = "";
     onValue(userData, function(snapshot) {
-        const data = snapshot.val();
-        data.forEach(user => {
+        const itemsData = snapshot.val();
+        itemsData.forEach(user => {
                 users += `
                 <tr>
+                    <td>${user.id}</td>
                     <td>${user.name}</td>
                     <td>${user.lastname}</td>
                     <td><button class="delete" onclick="deleteBtn('${user.id}')">Delete</button></td>
                 </tr>
             `
-            personas.push(user)
         });
         innerElement.innerHTML = users;
     })
