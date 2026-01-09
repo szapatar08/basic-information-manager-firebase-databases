@@ -1,6 +1,6 @@
 //Firebase
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import {getDatabase, ref, push, onValue, remove, query, orderByValue} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+import {getDatabase, ref, push, onValue, set} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyD-Xrr-MXg1UqVjm2nDI6uXMpNeAIqwZAg",
@@ -38,6 +38,14 @@ searchBtn.addEventListener("click", function() {
     const inputSearch = document.querySelector("#search");
     search(reference, tableBody, inputSearch.value)
     inputSearch.value = "";
+})
+
+document.querySelector("tbody").addEventListener("click", function(e) {
+    const data = e.composedPath()[0];
+    if(Array.from(data.classList).includes("delete")) {
+        set(ref(db, `users/${data.getAttribute("id")}`), null)
+    }
+    getData(reference, tableBody)
 })
 
 //Functions
