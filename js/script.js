@@ -1,69 +1,66 @@
-let users = [];
-let elements = "";
+//Firebase
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import {getDatabase, ref, push, onValue} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyD-Xrr-MXg1UqVjm2nDI6uXMpNeAIqwZAg",
+    authDomain: "basic-information-manager.firebaseapp.com",
+    databaseURL: "https://basic-information-manager-default-rtdb.firebaseio.com",
+    projectId: "basic-information-manager",
+    storageBucket: "basic-information-manager.firebasestorage.app",
+    messagingSenderId: "674440294114",
+    appId: "1:674440294114:web:ce6396eb7ddb5313d7b8bb"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getDatabase();
+const reference = ref(db, `users`)
+
+//Using DOM
 const inputName = document.querySelector("#name");
 const inputLastname = document.querySelector("#lastname");
 const registerBtn = document.querySelector("#register");
 const tableBody = document.querySelector("#table-body");
-const app_url = 'http://localhost:3000/';
 const searchBtn = document.querySelector("#search-btn");
-getElement("users")
+let personas = []
 
-registerBtn.addEventListener("click",function() {
-    postData("users")
-    getElement("users")
+//Get data
+getData(reference, tableBody)
+console.log(personas.length)
+
+registerBtn.addEventListener("click",function() { 
+    writeData(reference, inputName.value, inputLastname.value) 
+    getData(reference, tableBody) 
     inputName.value = "";
     inputLastname.value = "";
 })
 
 searchBtn.addEventListener("click", function() {
-    const inputSearch = document.querySelector("#search");
-    getElement("users?name=" + inputSearch.value)
-    inputSearch.value = "";
 })
 
 //Functions
-function getElement(data) {
-    fetch(app_url + data)
-        .then(res => res.json())
-        .then(data => {
-            let elements = "";
-            data.forEach(user => {
-                elements += `
+function getData(userData, innerElement) {
+    let users = "";
+    onValue(userData, function(snapshot) {
+        const data = snapshot.val();
+        data.forEach(user => {
+                users += `
                 <tr>
-                    <td>${user.id}</td>
                     <td>${user.name}</td>
                     <td>${user.lastname}</td>
                     <td><button class="delete" onclick="deleteBtn('${user.id}')">Delete</button></td>
                 </tr>
-                `
-            });
-            tableBody.innerHTML = elements;
+            `
+            personas.push(user)
         });
-}
-
-function postData(data) {
-    fetch(app_url + data, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            name: inputName.value,
-            lastname: inputLastname.value
-        })
+        innerElement.innerHTML = users;
     })
-    .then(res => res.json())
-    .then(data => data);
 }
 
-function deleteData(data) {
-    fetch(app_url + data, {
-        method: "DELETE"
+function writeData(userData, userName, userLastname) {
+    push(userData, {
+        name: userName,
+        lastname: userLastname
     })
-    .then(data => data);
-}
-
-function deleteBtn(id) {
-    deleteData("users/" + id)
-    getElement("users")
 }
