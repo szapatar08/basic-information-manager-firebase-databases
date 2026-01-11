@@ -37,6 +37,17 @@ form #register:hover {
     background-color: #d9d9d9;
 }
 
+#error-message {
+    display: none;
+    margin: 0 auto;
+    font-size: 1.5rem;
+    background-color: white;
+    color: rgb(182, 10, 10);
+    border: 2px solid rgb(182, 10, 10);
+    border-radius: 5px;
+    padding: 4px 8px;
+}
+
 /*Table*/
 
 section #search-form {

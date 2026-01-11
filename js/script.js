@@ -28,10 +28,16 @@ const searchBtn = document.querySelector("#search-btn");
 getData(reference, tableBody)
 
 registerBtn.addEventListener("click",function() { 
-    writeData(reference, inputName.value, inputLastname.value) 
-    getData(reference, tableBody) 
-    inputName.value = "";
-    inputLastname.value = "";
+    const errorMessage = document.querySelector("#error-message");
+    if(inputName.value === "" || inputLastname.value === "") {
+        errorMessage.style.display = "block";
+    } else {
+        writeData(reference, inputName.value, inputLastname.value) 
+        getData(reference, tableBody) 
+        inputName.value = "";
+        inputLastname.value = "";
+        errorMessage.style.display = "none";
+    }
 })
 
 searchBtn.addEventListener("click", function() {
